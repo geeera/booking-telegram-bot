@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking bot for a barbershop</title>
+  <meta name="description" content="A Telegram booking bot you can try in the browser. The phone runs the same dialogue code as the real bot, next to the live schedule of the shop." />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="pole" aria-hidden="true"></div>
+  <header>
+    <div>
+      <p class="tag">Pet project. The shop is fictional.</p>
+      <h1>Six taps to a&nbsp;haircut</h1>
+    </div>
+    <div class="intro">
+      <p>A Telegram bot that books barbershop visits. Use the phone as a customer and watch the schedule fill up.</p>
+      <div class="controls">
+        <div class="switch" role="group" aria-label="Customer">
+          <button id="customer-anna" type="button" aria-pressed="true">Anna, EN</button>
+          <button id="customer-petro" lang="uk" type="button" aria-pressed="false">Петро, UK</button>
+        </div>
+        <button id="rush" class="ghost" type="button">Add a rush of customers</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="phone" aria-label="Chat with the bot">
+      <div class="bar"><span class="avatar" aria-hidden="true"></span><div><b>Shpyl Barbers</b><small>bot</small></div></div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="commands"><button type="button" data-command="start">/start</button><button type="button" data-command="today">/today</button></div>
+    </section>
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title"></h2>
+        <div class="switch"><button id="previous-day" type="button" aria-label="Previous day">‹</button><button id="next-day" type="button" aria-label="Next day">›</button></div>
+      </div>
+      <div id="schedule" class="schedule"></div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
